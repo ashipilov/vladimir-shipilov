@@ -20,13 +20,6 @@ TITLE_NAME = "Владимире Георгиевиче Шипилове"
 BORN = ("1950-08-05", "05.08.1950")
 DIED = ("2009-05-11", "11.05.2009")
 
-DESIGNS = [  # (id, подпись в переключателе)
-    ("paper", "Бумага"),
-    ("candle", "Свеча"),
-    ("autumn", "Осень"),
-]
-DEFAULT_DESIGN = "paper"
-
 TRANSLIT = dict(zip(
     "абвгдеёжзийклмнопрстуфхцчшщъыьэюя",
     ["a", "b", "v", "g", "d", "e", "e", "zh", "z", "i", "y", "k", "l", "m", "n", "o", "p",
@@ -71,7 +64,7 @@ def build():
 
     toc = "\n".join(
         f'        <li><a href="#{slug}">{html.escape(title)}</a></li>'
-        for (title, _), slug in zip(poems, slugs)
+        for i, ((title, _), slug) in enumerate(zip(poems, slugs), 1)
     )
 
     articles = []
@@ -91,11 +84,6 @@ def build():
       <a class="to-top" href="#contents">к содержанию</a>
     </article>""")
 
-    design_ids = ", ".join(f'"{d}"' for d, _ in DESIGNS)
-    switcher = "\n".join(
-        f'    <button type="button" data-design="{d}">{label}</button>' for d, label in DESIGNS
-    )
-
     page = f"""<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -106,19 +94,8 @@ def build():
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c3 5 5 8 5 12a5 5 0 0 1-10 0c0-4 2-7 5-12z' fill='%23c9a45c'/%3E%3Crect x='13' y='20' width='6' height='10' rx='1' fill='%23ddd'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" id="design" href="css/{DEFAULT_DESIGN}.css">
-  <script>
-    /* Выбор оформления (временно, пока выбираем дизайн): ?design=paper|candle|autumn */
-    (function () {{
-      var ids = [{design_ids}];
-      var q = new URLSearchParams(location.search).get("design");
-      var d = ids.indexOf(q) >= 0 ? q : (localStorage.getItem("design") || "{DEFAULT_DESIGN}");
-      if (ids.indexOf(d) < 0) d = "{DEFAULT_DESIGN}";
-      document.getElementById("design").href = "css/" + d + ".css";
-      document.documentElement.dataset.design = d;
-    }})();
-  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,400&family=Lora:ital@0;1&display=swap">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <div class="page">
@@ -135,9 +112,13 @@ def build():
 
   <nav class="toc" id="contents" aria-label="Содержание">
     <h2 class="toc-title">Содержание</h2>
+    <div class="toc-search">
+      <input type="search" id="toc-search" placeholder="Найти по названию…" autocomplete="off" aria-label="Поиск стихотворения по названию">
+    </div>
     <ol>
 {toc}
     </ol>
+    <p class="toc-empty" hidden>Ничего не найдено</p>
   </nav>
 
   <main class="poems">
@@ -149,35 +130,31 @@ def build():
   </footer>
   </div>
 
-  <!-- Переключатель оформления: удалить этот блок после выбора дизайна -->
-  <div class="design-switcher" role="group" aria-label="Оформление">
-    <span>Оформление:</span>
-{switcher}
-  </div>
   <script>
+    /* Поиск по названию в содержании; Enter открывает первое найденное */
     (function () {{
-      var link = document.getElementById("design");
-      var buttons = document.querySelectorAll(".design-switcher button");
-      function mark() {{
-        buttons.forEach(function (b) {{
-          b.setAttribute("aria-pressed", b.dataset.design === document.documentElement.dataset.design);
-        }});
-      }}
-      buttons.forEach(function (b) {{
-        b.addEventListener("click", function () {{
-          var d = b.dataset.design;
-          link.href = "css/" + d + ".css";
-          document.documentElement.dataset.design = d;
-          localStorage.setItem("design", d);
-          var url = new URL(location.href);
-          url.searchParams.set("design", d);
-          history.replaceState(null, "", url);
-          mark();
-        }});
+      var input = document.getElementById("toc-search");
+      var items = Array.prototype.slice.call(document.querySelectorAll(".toc li"));
+      var empty = document.querySelector(".toc-empty");
+      function norm(s) {{ return s.toLowerCase().replace(/ё/g, "е").replace(/\\s+/g, " ").trim(); }}
+      function visible() {{ return items.filter(function (li) {{ return !li.hidden; }}); }}
+      input.addEventListener("input", function () {{
+        var q = norm(input.value);
+        items.forEach(function (li) {{ li.hidden = q !== "" && norm(li.textContent).indexOf(q) < 0; }});
+        empty.hidden = visible().length > 0;
       }});
-      mark();
+      input.addEventListener("keydown", function (e) {{
+        if (e.key === "Enter") {{
+          var first = visible()[0];
+          if (first) first.querySelector("a").click();
+        }} else if (e.key === "Escape") {{
+          input.value = "";
+          input.dispatchEvent(new Event("input"));
+        }}
+      }});
     }})();
   </script>
+
 </body>
 </html>
 """

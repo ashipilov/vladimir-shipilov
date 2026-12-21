@@ -1,6 +1,42 @@
-/* «Свеча» — тёмная тихая страница с тёплым золотистым светом; заставка во весь экран */
-@import url("https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,400&family=Lora:ital@0;1&display=swap");
+/* Оформление «Свеча»: тёмная тихая страница с тёплым золотистым светом. Шрифты Cormorant и Lora подключены в index.html */
 
+/* Основа */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; text-rendering: optimizeLegibility; font-kerning: normal; }
+h1, h2, p, ol { margin: 0; }
+a { color: inherit; }
+
+.hero h1 span { display: block; }
+.hero-dates time { font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.portrait { display: block; object-fit: cover; }
+
+.toc ol { list-style: none; padding: 0; }
+.toc a { text-decoration: none; }
+.toc li[hidden] { display: none; }
+.toc-search input {
+  width: 100%; font: inherit; font-size: .95em; color: inherit; background: transparent;
+  border: 0; border-bottom: 1px solid currentColor; border-radius: 0; padding: .35em 0; outline: none;
+  -webkit-appearance: none; appearance: none;
+}
+.toc-search input::placeholder { color: inherit; opacity: .5; font-style: italic; }
+.toc-empty { font-style: italic; opacity: .6; }
+
+/* Стихотворение: блок по центру, строки по левому краю, перенос длинных строк с висячим отступом */
+.poem { scroll-margin-top: 1.5rem; }
+.poem-body { width: fit-content; max-width: 100%; margin-inline: auto; }
+.stanza + .stanza { margin-top: 1.15em; }
+.line { display: block; padding-left: 1.5em; text-indent: -1.5em; }
+.uncertain { opacity: .6; cursor: help; }
+.to-top { display: inline-block; text-decoration: none; }
+
+@media print {
+  .to-top { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .poem { break-inside: avoid-page; }
+}
+
+/* Цвета, шрифты, раскладка */
 :root {
   --bg: #121417;
   --bg-2: #181b20;
@@ -47,9 +83,8 @@ body {
 
 .toc { max-width: 44rem; margin: 0 auto; padding: 4rem 1.5rem 3rem; text-align: center; }
 .toc-title { font-family: "Cormorant", serif; font-weight: 400; font-size: .8rem; letter-spacing: .4em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.6rem; }
-.toc ol { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 0; }
+.toc ol { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem 1.6rem; }
 .toc li { font-family: "Cormorant", serif; font-size: 1.2rem; }
-.toc li + li::before { content: "·"; color: var(--muted); margin: 0 .7rem; }
 .toc a { color: var(--ink); transition: color .2s; }
 .toc a:hover { color: var(--gold); }
 
@@ -67,3 +102,9 @@ body {
 @media (max-width: 560px) {
   .poem { padding-inline: .9rem; border-inline: 0; border-radius: 0; margin-inline: -1.25rem; }
 }
+
+/* Поиск в содержании */
+.toc-search { max-width: 20rem; margin: 0 auto 1.8rem; }
+.toc-search input { text-align: center; border-color: var(--rule); color: var(--ink); }
+.toc-search input:focus { border-color: var(--gold); }
+.toc-empty { margin-top: .5rem; color: var(--muted); }
