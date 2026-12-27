@@ -42,7 +42,7 @@ def render_line(raw: str) -> str:
 def parse(source: str):
     source = re.sub(r"<!--.*?-->", "", source, flags=re.S)
     poems = []
-    for body in re.findall(r"<article>(.*?)</article>", source, flags=re.S):
+    for body in re.findall(r"<article[^>]*>(.*?)</article>", source, flags=re.S):
         title = html.unescape(re.search(r"<h2>(.*?)</h2>", body, flags=re.S).group(1).strip())
         stanzas = [
             [line for line in re.split(r"<br\s*/?>", p) if line.strip()]
