@@ -63,13 +63,12 @@ body {
   background: radial-gradient(ellipse 55% 45% at 50% 42%, rgba(209,173,106,.13), transparent 70%);
 }
 .hero::before {
-  content: ""; width: 10px; height: 26px; margin-bottom: 2.8rem;
-  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
-  background: radial-gradient(circle at 50% 70%, #fff6dc, var(--gold) 55%, rgba(209,173,106,0) 75%);
-  box-shadow: 0 0 28px 10px rgba(209,173,106,.25);
-  animation: flicker 4s ease-in-out infinite;
+  content: ""; width: 64px; height: 64px; margin-bottom: 2.4rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23d1ad6a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 18c-6-4-15-5-22-3v34c7-2 16-1 22 3 6-4 15-5 22-3V15c-7-2-16-1-22 3z'/%3E%3Cpath d='M32 18v34'/%3E%3Cg stroke-width='1.2' opacity='.75'%3E%3Cpath d='M15 23c4-1 8-1 12 1M15 29c4-1 8-1 12 1M15 35c4-1 8-1 12 1M15 41c3-1 6-1 8 0M37 24c4-2 8-2 12-1M37 30c4-2 8-2 12-1M37 36c4-2 8-2 12-1M37 42c3-1 5-1 8-1'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 0 10px rgba(209,173,106,.35));
+  animation: glow 5s ease-in-out infinite;
 }
-@keyframes flicker { 0%,100% { opacity: 1; transform: scale(1); } 45% { opacity: .85; transform: scale(.96, 1.04); } 70% { opacity: .95; } }
+@keyframes glow { 0%,100% { opacity: 1; } 50% { opacity: .8; } }
 @media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } }
 
 .portrait { width: 10rem; height: 10rem; margin-bottom: 2.5rem; border-radius: 50%; filter: grayscale(1) contrast(.95) brightness(.9); box-shadow: 0 0 0 1px var(--rule), 0 0 40px rgba(209,173,106,.15); }

@@ -91,7 +91,7 @@ def build():
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{TITLE_PRE} {TITLE_NAME} · {BORN[1]} – {DIED[1]}</title>
   <meta name="description" content="Стихи {NAME_GEN} ({BORN[1][-4:]}–{DIED[1][-4:]}).">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c3 5 5 8 5 12a5 5 0 0 1-10 0c0-4 2-7 5-12z' fill='%23c9a45c'/%3E%3Crect x='13' y='20' width='6' height='10' rx='1' fill='%23ddd'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23d1ad6a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 18c-6-4-15-5-22-3v34c7-2 16-1 22 3 6-4 15-5 22-3V15c-7-2-16-1-22 3z'/%3E%3Cpath d='M32 18v34'/%3E%3Cg stroke-width='2.4' opacity='.75'%3E%3Cpath d='M15 23c4-1 8-1 12 1M15 29c4-1 8-1 12 1M15 35c4-1 8-1 12 1M15 41c3-1 6-1 8 0M37 24c4-2 8-2 12-1M37 30c4-2 8-2 12-1M37 36c4-2 8-2 12-1M37 42c3-1 5-1 8-1'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,400&family=Lora:ital@0;1&display=swap">
